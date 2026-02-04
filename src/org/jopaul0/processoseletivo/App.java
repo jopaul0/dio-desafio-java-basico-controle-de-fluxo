@@ -3,23 +3,27 @@ package org.jopaul0.processoseletivo;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class App {
+    // Constantes
     static int NUMERO_VEZES_LIGACAO = 3;
     static int NUMERO_SELECIONADOS = 5;
 
     public static void main(String[] args) {
+        // Dados iniciais
         Candidato[] candidatos = gerarCandidatos();
-        Candidato[] candidatosSelecionados = new Candidato[5];
+        Candidato[] candidatosSelecionados = new Candidato[NUMERO_SELECIONADOS];
         int selecionados = 0;
         double salarioBase = gerarSalarioPretendido();
 
+        // Gerando salario base da vaga
         System.out.printf("Salário Base da Vaga: R$ %.2f%n", salarioBase);
         System.out.println("-------------------------------");
 
+        // Processo seletivo
         for (Candidato candidato : candidatos) {
             if (selecionados == NUMERO_SELECIONADOS) {
                 break;
             }
-            
+
             System.out.printf("Candidato: %s - Salário Pretendido: R$ %.2f%n", candidato.getNome(),
                     candidato.getSalarioPretendido());
 
@@ -39,6 +43,7 @@ public class App {
             System.out.println("-------------------------------");
         }
 
+        // Exibindo candidatos selecionados
         try {
             System.out.println("\nCandidatos Selecionados:");
             for (Candidato candidato : candidatosSelecionados) {
